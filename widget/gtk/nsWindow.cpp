@@ -2939,7 +2939,8 @@ void nsWindow::MoveToWorkspace(const nsAString& workspaceIDStr) {
   int32_t workspaceID = workspaceIDStr.ToInteger(&rv);
 
   LOG("nsWindow::MoveToWorkspace() ID %d", workspaceID);
-  if (NS_FAILED(rv) || !workspaceID || !GdkIsX11Display() || !mShell) {
+  // We don't check for !workspaceID here because 0 is a valid workspace ID.
+  if (NS_FAILED(rv) || !GdkIsX11Display() || !mShell) {
     LOG("  MoveToWorkspace disabled, quit");
     return;
   }
